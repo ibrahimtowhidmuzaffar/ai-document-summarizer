@@ -1,0 +1,11 @@
+# Environment variables and API keys
+.env
+.env.*
+GEMINI_API_KEY.env
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
