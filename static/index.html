@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Document Summariser</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Gemini Document Summariser</p>
+          <h1>Turn long text or documents into crisp bullet points.</h1>
+        </div>
+        <div class="model-picker">
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect" name="model">
+            <option value="gemini-3.5-flash-lite" selected>
+              gemini-3.5-flash-lite (Fastest)
+            </option>
+            <option value="gemini-4-hydrogen">
+              gemini-4-hydrogen (Fast)
+            </option>
+          </select>
+        </div>
+      </header>
+
+      <div id="apiWarning" class="banner banner-warning hidden" role="alert">
+        Missing <code>GEMINI_API_KEY</code>. Add it to <code>.env</code> or
+        <code>GEMINI_API_KEY.env</code> and restart the server.
+      </div>
+
+      <section class="workspace">
+        <form id="summaryForm" class="card input-card" novalidate>
+          <div class="card-head">
+            <h2>Source</h2>
+            <span id="charCount" class="meta-text">0 chars</span>
+          </div>
+
+          <div
+            id="dropZone"
+            class="drop-zone"
+            tabindex="0"
+            role="button"
+            aria-label="Upload a document"
+          >
+            <input
+              id="fileInput"
+              type="file"
+              accept=".txt,.md,.markdown,.pdf,.docx,.csv,.tsv,.json,.log,.yaml,.yml,.xml,.html,.htm,.png,.jpg,.jpeg,.webp"
+              hidden
+            />
+            <div class="drop-icon" aria-hidden="true">↑</div>
+            <div class="drop-copy">
+              <strong>Click to upload a document</strong> or drag and drop
+              <span class="drop-formats">
+                Supports .txt, .md, .pdf, .docx, .csv, .json, .html, images (max 20 MB)
+              </span>
+            </div>
+          </div>
+
+          <div id="fileBadge" class="file-badge hidden">
+            <div class="file-info">
+              <span class="file-dot" aria-hidden="true"></span>
+              <span id="fileName" class="file-name"></span>
+              <span id="fileSize" class="meta-text"></span>
+            </div>
+            <button
+              id="removeFileBtn"
+              type="button"
+              class="icon-btn"
+              aria-label="Remove uploaded file"
+            >
+              Remove
+            </button>
+          </div>
+
+          <div class="divider"><span>or paste text</span></div>
+
+          <label class="sr-only" for="textInput">Paste text to summarize</label>
+          <textarea
+            id="textInput"
+            name="text"
+            rows="10"
+            placeholder="Paste an article, meeting notes, report, or email thread here..."
+          ></textarea>
+
+          <div class="actions">
+            <span class="hint">Tip: Press Ctrl + Enter to summarize</span>
+            <div class="action-buttons">
+              <button id="clearBtn" type="button" class="btn btn-secondary">
+                Clear
+              </button>
+              <button id="summarizeBtn" type="submit" class="btn btn-primary">
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+                <span id="summarizeLabel">Summarize</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <section class="card output-card" aria-live="polite">
+          <div class="card-head">
+            <h2>Summary</h2>
+            <div class="output-controls">
+              <span id="resultMeta" class="meta-pill hidden"></span>
+              <button
+                id="copyBtn"
+                type="button"
+                class="btn btn-secondary btn-sm hidden"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div id="errorBanner" class="banner banner-error hidden" role="alert"></div>
+
+          <div id="emptyState" class="empty-state">
+            <p>Your short bullet-point summary will appear here.</p>
+          </div>
+
+          <div id="loadingState" class="loading-state hidden">
+            <div class="skeleton-line w-85"></div>
+            <div class="skeleton-line w-70"></div>
+            <div class="skeleton-line w-90"></div>
+            <div class="skeleton-line w-60"></div>
+          </div>
+
+          <div id="summaryOutput" class="summary-output hidden"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
